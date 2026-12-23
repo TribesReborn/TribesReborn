@@ -7,14 +7,14 @@ Windows and Linux.
 
 **This is a technical preview.** Expect bugs, and please report them.
 
-**[Download and setup guide →](https://tribesreborn.github.io/TribesReborn/)**
+**[Download and setup guide →](https://tribesreborn.com/)**
 
 ## What you need
 
 Tribes Reborn contains no Tribes 2 files. You need your own copy of Tribes 2 (it was
 released for free). Copy its `GameData` folder next to Tribes Reborn, or copy Tribes Reborn
 into your Tribes 2 folder. Tribes 2's own files are never changed. The
-[setup guide](https://tribesreborn.github.io/TribesReborn/#start) has the details, and each
+[setup guide](https://tribesreborn.com/#start) has the details, and each
 download includes a README.
 
 | | |
