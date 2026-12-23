@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribes Reborn - technical preview</title>
+<meta name="description" content="Tribes 2 on a modern engine. Free technical preview for Windows and Linux - bring your own Tribes 2.">
+<style>
+  :root {
+    --bg: #0d1418; --panel: #142027; --line: #24363f; --text: #d6e2e6;
+    --dim: #8ea3ab; --accent: #3fc7b0; --accent-ink: #062b25; --warn: #e5b45a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 20px; align-items: center; height: 56px; }
+  nav .brand { font-weight: 700; letter-spacing: .04em; color: var(--text); text-decoration: none; margin-right: auto; }
+  nav a:not(.brand) { color: var(--dim); text-decoration: none; font-size: 15px; }
+  nav a:not(.brand):hover { color: var(--text); }
+  header { padding: 72px 0 56px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 0%, #17323a 0%, var(--bg) 70%); }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn);
+    border-radius: 999px; padding: 2px 12px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 18px 0 12px; letter-spacing: .01em; }
+  .lede { font-size: 19px; color: var(--dim); max-width: 640px; margin: 0 0 32px; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.secondary { color: var(--accent); }
+  .btn small { display: block; font-weight: 400; font-size: 13px; opacity: .8; }
+  .build { margin-top: 16px; font-size: 14px; color: var(--dim); }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 16px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--panel); border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  code, pre { font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; }
+  pre code { background: none; border: 0; padding: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; width: 30%; }
+  .note { border-left: 3px solid var(--warn); background: var(--panel); padding: 12px 16px; border-radius: 0 8px 8px 0; color: var(--dim); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--dim); margin: 10px 0 0; }
+  footer { padding: 32px 0 48px; color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">TRIBES REBORN</a>
+  <a href="#start">Get started</a>
+  <a href="#server">Servers</a>
+  <a href="#report">Report a bug</a>
+  <a href="#faq">FAQ</a>
+</div></nav>
+
+<header><div class="wrap">
+  <span class="badge">Technical preview</span>
+  <h1>Tribes 2,<br>on a modern engine.</h1>
+  <p class="lede">Tribes Reborn runs Tribes 2's maps, weapons, vehicles and game modes on the
+    open-source Torque 3D engine, with a modern renderer, bots and a dedicated server for Windows and
+    Linux. It contains no Tribes 2 files: bring your own copy (it's free).</p>
+  <div class="downloads">
+    <a class="btn primary" href="https://github.com/TribesReborn/TribesReborn/releases/download/v0.1.0-pt1/TribesReborn-0.1.0-pt1-win64.zip">
+      Download for Windows<small>64-bit &middot; 18 MB</small></a>
+    <a class="btn secondary" href="https://github.com/TribesReborn/TribesReborn/releases/download/v0.1.0-pt1/TribesReborn-0.1.0-pt1-linux64.zip">
+      Download for Linux<small>x86-64 &middot; 28 MB</small></a>
+  </div>
+  <p class="build">Build 0.1.0-pt1 &middot; <a href="https://github.com/TribesReborn/TribesReborn/releases">all releases and release notes</a></p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>This is a preview</h2>
+  <p class="note">Expect bugs &mdash; finding them is the point of this build. If something breaks, looks
+    wrong or plays differently from the Tribes 2 you remember, please <a href="#report">tell us</a>.
+    Each preview build only plays with the same build, so grab the newest one when it comes out.</p>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>The game you know</h3><p>Stock Tribes 2 scripts and data run as they are:
+      CTF, Capture and Hold, Deathmatch and the rest, on the original maps.</p></div>
+    <div class="card"><h3>Modern rendering</h3><p>OpenGL or Direct3D 11. Optional extras such as
+      ambient occlusion, sun rays and lens flares, all off by default.</p></div>
+    <div class="card"><h3>Bots</h3><p>Fill a server with bots on any map, for practice or
+      for a full game with friends.</p></div>
+    <div class="card"><h3>Dedicated servers</h3><p>Run a server on Windows or on a Linux box
+      with no screen or graphics card.</p></div>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Get started</h2>
+  <ol class="steps">
+    <li><h3>Get Tribes 2</h3>Install Tribes 2 if you don't have it. It was released for free, and the
+      community installers at <a href="https://www.tribesnext.com/">TribesNext</a> still work.
+      Tribes Reborn reads its <code>GameData</code> folder and never changes Tribes 2's own files.</li>
+    <li><h3>Download and unzip Tribes Reborn</h3>Unzip it to a new folder, for example
+      <code>C:\Games\TribesReborn</code>.</li>
+    <li><h3>Give it your game data</h3>Either copy the <code>GameData</code> folder from your Tribes 2
+      install into the Tribes Reborn folder (about 1.3&nbsp;GB), <em>or</em> copy everything from the
+      Tribes Reborn folder into your Tribes 2 folder (the one that holds <code>GameData</code>, for
+      example <code>C:\Dynamix\Tribes2</code>). Nothing of Tribes 2 is overwritten either way.</li>
+    <li><h3>Play</h3>Run <code>TribesReborn.exe</code> (Windows) or <code>./TribesReborn</code> (Linux).
+      If it says it can't find your game data, the <code>GameData</code> folder isn't next to it yet.</li>
+  </ol>
+
+  <h3 style="margin-top:24px">System requirements</h3>
+  <table>
+    <tr><th>Windows</th><td>Windows 10 or 11, 64-bit</td></tr>
+    <tr><th>Linux</th><td>64-bit x86, a recent distribution (Ubuntu 24.04, Fedora 39, Debian 13 or newer)</td></tr>
+    <tr><th>Graphics</th><td>OpenGL 3.3 or Direct3D 11 &mdash; any graphics card from roughly the last ten years</td></tr>
+    <tr><th>Memory</th><td>4 GB (the game uses about 1 GB)</td></tr>
+    <tr><th>Disk</th><td>About 100 MB, plus 1.3 GB if you copy GameData in</td></tr>
+  </table>
+</div></section>
+
+<section id="server"><div class="wrap">
+  <h2>Playing online and running a server</h2>
+  <p>Tribes Reborn has its own server list: open <b>Game &rarr; Join</b> to see servers running the same
+    build as you. Original Tribes 2 servers don't appear there, and their players can't join yours.</p>
+  <p>To run a dedicated server, put <code>GameData</code> next to the game as above and start:</p>
+<pre><code>start-server.bat Katabatic CTF            (Windows)
+./start-server.sh Katabatic CTF           (Linux)
+
+add -nologin to keep it off the public list (LAN only)</code></pre>
+  <p>Players connect on UDP port 28000. The server name, password, player limit and bots are set in
+    <code>prefs/ServerPrefs.cs</code>, which is written the first time the server runs.</p>
+</div></section>
+
+<section id="report"><div class="wrap">
+  <h2>Report a bug or give feedback</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="https://github.com/TribesReborn/TribesReborn/issues/new/choose">Open an issue</a></h3>
+      <p>Bugs and ideas. The form asks for what we need; attach <code>console.log</code> from the game
+        folder and a screenshot if you can.</p></div>
+    <div class="card"><h3><a href="https://github.com/TribesReborn/TribesReborn/issues">See known issues</a></h3>
+      <p>Someone may have reported it already &mdash; a &#128077; on an existing issue tells us what
+        matters most.</p></div>
+  </div>
+  <p style="margin-top:20px"><b>If the game crashes</b> on Windows, it saves a report in a
+    <code>MiniDump</code> folder next to the game and tells you where. Please don't post that folder
+    publicly &mdash; it can contain details from your PC. Open an issue saying what you were doing
+    and that you have a crash report, and we'll tell you where to send it.</p>
+  <p class="note">Tribes Reborn is a clean-room project: it's built from our own work, the open-source
+    Torque 3D engine and what we can see by playing the game. Please describe what you see in the
+    game, and don't post or link original Tribes 2 engine code or decompiled code anywhere in the
+    project. <a href="https://github.com/TribesReborn/TribesReborn/blob/main/CONTRIBUTING.md">More about this</a>.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Does it cost anything?</summary>
+    <p>No. Tribes Reborn is free, and so is Tribes 2.</p></details>
+  <details><summary>Why do I need Tribes 2?</summary>
+    <p>Tribes Reborn is the engine only. The maps, models, sounds and scripts are Tribes 2's, and we
+      don't distribute them &mdash; the game reads them from your own copy.</p></details>
+  <details><summary>Will it change my Tribes 2 install?</summary>
+    <p>No. It never modifies Tribes 2's own files. It does write its settings, logs and a cache next to
+      itself, and converted fonts and shaders into <code>GameData\base\cache</code>. If you put it in
+      your Tribes 2 folder, <code>MANIFEST.txt</code> lists every file it added, so you can remove it
+      cleanly.</p></details>
+  <details><summary>Can I play with people on original Tribes 2?</summary>
+    <p>No. Tribes Reborn has its own network code and server list, so it only plays with other
+      Tribes Reborn players on the same build.</p></details>
+  <details><summary>Do I need an account?</summary>
+    <p>No. Pick a name in Warrior Setup and play.</p></details>
+  <details><summary>Do mods and custom maps work?</summary>
+    <p>Not tested yet in this preview. Stock Tribes 2 content is the focus for now.</p></details>
+  <details><summary>Is the source code available?</summary>
+    <p>Not yet. The plan is to open-source it once the preview builds have settled.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  Tribes Reborn is built on <a href="https://github.com/TorqueGameEngines/Torque3D">Torque 3D</a> (MIT licence);
+  licences for the engine and its libraries ship with each build.<br>
+  Tribes and Tribes 2 are trademarks of their respective owners. Tribes Reborn is a fan project,
+  not affiliated with or endorsed by them.
+</div></footer>
+
+</body>
+</html>

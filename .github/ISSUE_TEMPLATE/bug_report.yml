@@ -1,0 +1,80 @@
+name: Bug report
+description: Something is broken, looks wrong, or the game crashed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! One report per problem, please - search first, and give an existing issue a 👍 instead of a duplicate.
+
+        **Crashed?** The game saves a report in the `MiniDump` folder next to it. Don't attach that here (it can contain
+        personal details from your PC) - see "Crash reports" in CONTRIBUTING.md for where to send it.
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Shown at the top right of the Game screen's Join tab, e.g. "Version 0.1.0-pt1". Also the first line of console.log.
+      placeholder: 0.1.0-pt1
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Renderer
+      options:
+        - OpenGL
+        - Direct3D 11
+        - Don't know
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and graphics card
+      placeholder: Windows 11, RTX 3060
+  - type: input
+    id: where
+    attributes:
+      label: Map and game type
+      description: If it happened in a game.
+      placeholder: Katabatic, CTF, hosting with bots
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw. Screenshots or a short video help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For example, how the original Tribes 2 behaves here.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Host Katabatic
+        2. Pick the heavy armor
+        3. ...
+  - type: dropdown
+    id: how-often
+    attributes:
+      label: How often
+      options:
+        - Every time
+        - Sometimes
+        - Once so far
+  - type: textarea
+    id: log
+    attributes:
+      label: console.log
+      description: Drag the console.log file from the game folder here (from the run where it happened).
+  - type: checkboxes
+    id: cleanroom
+    attributes:
+      label: Before you submit
+      options:
+        - label: I described what I see in the game and did not paste or link original Tribes 2 engine code or decompiled code (see CONTRIBUTING.md).
+          required: true

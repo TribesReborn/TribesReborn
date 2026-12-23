@@ -1,0 +1,24 @@
+name: Feedback or idea
+description: Something feels off, could be better, or you'd like to see.
+labels: ["feedback"]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Shown at the top right of the Game screen's Join tab.
+      placeholder: 0.1.0-pt1
+  - type: textarea
+    id: what
+    attributes:
+      label: Your feedback
+      description: Gameplay feel, visuals, menus, performance, setup - anything.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cleanroom
+    attributes:
+      label: Before you submit
+      options:
+        - label: I did not paste or link original Tribes 2 engine code or decompiled code (see CONTRIBUTING.md).
+          required: true
