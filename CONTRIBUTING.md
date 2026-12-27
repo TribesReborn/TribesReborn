@@ -7,7 +7,7 @@ play it and tell us what breaks.
 
 Open an issue and pick **Bug report** or **Feedback or idea**. The form asks
 for what we need, most importantly the **build** (top right of the Game screen's Join tab,
-for example "Version 0.1.0-pt1").
+for example "Version 0.1.0-pt2").
 
 - One problem per issue. Search first; a 👍 on an existing issue helps us
   see what matters most.
