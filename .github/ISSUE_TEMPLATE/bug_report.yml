@@ -13,8 +13,8 @@ body:
     id: build
     attributes:
       label: Build
-      description: Shown at the top right of the Game screen's Join tab, e.g. "Version 0.1.0-pt2". Also the first line of console.log.
-      placeholder: 0.1.0-pt2
+      description: Shown at the top right of the Game screen's Join tab, e.g. "Version 0.1.0-pt3". Also the first line of console.log.
+      placeholder: 0.1.0-pt3
     validations:
       required: true
   - type: dropdown
