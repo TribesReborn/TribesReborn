@@ -7,7 +7,7 @@ body:
     attributes:
       label: Build
       description: Shown at the top right of the Game screen's Join tab.
-      placeholder: 0.1.0-pt4
+      placeholder: 0.1.0-pt5
   - type: textarea
     id: what
     attributes:
